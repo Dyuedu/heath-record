@@ -36,3 +36,11 @@ out/
 
 
 
+
+# Local configuration and generated files
+*.env
+.env.*
+application-local.properties
+*.log
+seed_stats_test.sql
+seed_data_manual.sql
