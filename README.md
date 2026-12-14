@@ -31,12 +31,12 @@ Khi nhận yêu cầu liên kết hồ sơ, người nhận có thể đồng ý
 
 | Thành phần | Công nghệ và nhiệm vụ |
 | --- | --- |
-| [Ứng dụng Flutter](frontend/lib/) | Provider quản lý trạng thái, Dio gọi REST API, Flutter Secure Storage lưu token và STOMP nhận thông báo qua WebSocket. |
+| [Ứng dụng Flutter](mobile/lib/) | Provider quản lý trạng thái, Dio gọi REST API, Flutter Secure Storage lưu token và STOMP nhận thông báo qua WebSocket. |
 | [Backend](backend/src/main/java/backend/) | Java 17, Spring Boot 3.4.3, Spring Security và JWT xác thực người dùng. Spring Data JPA truy cập PostgreSQL. |
 | PostgreSQL và Redis | PostgreSQL lưu hồ sơ và lịch hẹn. Redis hỗ trợ kiểm tra token đã bị thu hồi khi đăng xuất. |
 | Cloudinary và SMTP | Tải tệp lên Cloudinary, gửi email xác thực và kích hoạt tài khoản. |
 
-Để theo dõi luồng đặt lịch, bắt đầu từ [mã gọi API trong Flutter](frontend/lib/data/repositories/impl/appointment_repository_imp.dart), sau đó xem [AppointmentController](backend/src/main/java/backend/controller/AppointmentController.java) và [các service nghiệp vụ](backend/src/main/java/backend/service/).
+Để theo dõi luồng đặt lịch, bắt đầu từ [mã gọi API trong Flutter](mobile/lib/data/repositories/impl/appointment_repository_imp.dart), sau đó xem [AppointmentController](backend/src/main/java/backend/controller/AppointmentController.java) và [các service nghiệp vụ](backend/src/main/java/backend/service/).
 
 ## Chạy trên máy cá nhân
 
@@ -92,18 +92,18 @@ API lắng nghe tại `http://localhost:8081`. Khi tạo khóa mới, bạn cầ
 
 ### 3. Kết nối ứng dụng Flutter
 
-Trong terminal thứ hai, tạo file `frontend/.env` với nội dung sau cho Android Emulator:
+Trong terminal thứ hai, tạo file `mobile/.env` với nội dung sau cho Android Emulator:
 
 ```dotenv
 API_BASE_URL=http://10.0.2.2:8081
 ```
 
-Ứng dụng [đọc file này khi khởi động](frontend/lib/main.dart). Các repository đã thêm tiền tố `/api` vào từng đường dẫn. Chỉ đặt địa chỉ máy chủ và cổng trong `API_BASE_URL`. File này được đóng gói cùng ứng dụng, vì vậy hãy giữ toàn bộ khóa dịch vụ ở backend.
+Ứng dụng [đọc file này khi khởi động](mobile/lib/main.dart). Các repository đã thêm tiền tố `/api` vào từng đường dẫn. Chỉ đặt địa chỉ máy chủ và cổng trong `API_BASE_URL`. File này được đóng gói cùng ứng dụng, vì vậy hãy giữ toàn bộ khóa dịch vụ ở backend.
 
-**Thông báo thời gian thực** dùng địa chỉ riêng. Trong [notification_viewmodel.dart](frontend/lib/viewmodels/notification_viewmodel.dart), đổi `wsUrl` thành `ws://10.0.2.2:8081/ws-notifications` khi dùng Android Emulator. Với điện thoại thật, thay `10.0.2.2` ở cả hai địa chỉ bằng IP của máy chạy API trên cùng mạng LAN.
+**Thông báo thời gian thực** dùng địa chỉ riêng. Trong [notification_viewmodel.dart](mobile/lib/viewmodels/notification_viewmodel.dart), đổi `wsUrl` thành `ws://10.0.2.2:8081/ws-notifications` khi dùng Android Emulator. Với điện thoại thật, thay `10.0.2.2` ở cả hai địa chỉ bằng IP của máy chạy API trên cùng mạng LAN.
 
 ```powershell
-cd frontend
+cd mobile
 flutter pub get
 flutter run
 ```
@@ -115,4 +115,4 @@ flutter run
 3. Duyệt yêu cầu từ tài khoản bác sĩ, sau đó kiểm tra trạng thái lịch hẹn và thông báo ở ứng dụng người dùng.
 4. Tạo bản ghi khám thử và kiểm tra bản ghi xuất hiện đúng hồ sơ trên dòng thời gian.
 
-[Kiểm thử backend](backend/src/test/java/backend/BackendApplicationTests.java) hiện kiểm tra Spring context với H2. Chạy `.\mvnw.cmd test` trong `backend`. Với Flutter, chạy `flutter analyze` trong `frontend`. [Widget test hiện có](frontend/test/widget_test.dart) vẫn là ví dụ bộ đếm mặc định của Flutter và chưa kiểm tra quy trình đặt lịch.
+[Kiểm thử backend](backend/src/test/java/backend/BackendApplicationTests.java) hiện kiểm tra Spring context với H2. Chạy `.\mvnw.cmd test` trong `backend`. Với Flutter, chạy `flutter analyze` trong `mobile`. [Widget test hiện có](mobile/test/widget_test.dart) vẫn là ví dụ bộ đếm mặc định của Flutter và chưa kiểm tra quy trình đặt lịch.
